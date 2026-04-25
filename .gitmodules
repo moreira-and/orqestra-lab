@@ -1,0 +1,12 @@
+[submodule "services/airflow-lab"]
+	path = services/airflow-lab
+	url = https://github.com/moreira-and/airflow-lab.git
+	branch = main
+[submodule "services/trino-lab"]
+	path = services/trino-lab
+	url = https://github.com/moreira-and/trino-lab.git
+	branch = main
+[submodule "services/promptops"]
+	path = services/promptops
+	url = https://github.com/moreira-and/promptops.git
+	branch = main
