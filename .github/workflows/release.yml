@@ -1,0 +1,51 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build and validate release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync dependencies
+        run: uv sync --all-extras --group dev --frozen
+
+      - name: Quality gate
+        run: make local-ci
+
+      - name: Security gate
+        run: make security
+
+      - name: Publish package
+        env:
+          TWINE_REPOSITORY_URL: ${{ secrets.TWINE_REPOSITORY_URL }}
+          TWINE_USERNAME: ${{ secrets.TWINE_USERNAME }}
+          TWINE_PASSWORD: ${{ secrets.TWINE_PASSWORD }}
+        run: |
+          if [[ -z "${TWINE_REPOSITORY_URL}" || -z "${TWINE_USERNAME}" || -z "${TWINE_PASSWORD}" ]]; then
+            echo "Publish skipped: TWINE_* secrets are not configured."
+            exit 0
+          fi
+          bash ./scripts/publish.sh

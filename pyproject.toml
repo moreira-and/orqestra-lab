@@ -1,0 +1,225 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "etlkit"
+version = "0.1.0"
+description = "Small, pragmatic ETL pipeline toolkit for internal data engineering."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "Proprietary" }
+authors = [
+  { name = "Andre Moreira Pimentel", email = "andre.moreira@teadit.com" },
+]
+keywords = ["etl", "data-engineering", "pipeline", "pandas", "postgres"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pandas = [
+  "numpy>=1.26,<3",
+  "openpyxl>=3.1,<4",
+  "pandas>=2.2,<3",
+]
+sql = [
+  "sqlalchemy>=2.0,<3",
+]
+postgres = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "psycopg2-binary>=2.9,<3",
+  "sqlalchemy>=2.0,<3",
+]
+trino = [
+  "pandas>=2.2,<3",
+  "trino>=0.329,<1",
+]
+pandera = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "pandera[pandas]>=0.20,<1",
+]
+mssql = [
+  "pymssql>=2.3,<3",
+  "pyodbc>=5.0,<6",
+  "sqlalchemy>=2.0,<3",
+  "sqlalchemy-access>=2.0,<3",
+]
+oracle = [
+  "oracledb>=3.0,<4",
+  "sqlalchemy>=2.0,<3",
+]
+http = [
+  "httpx>=0.28,<1",
+  "requests>=2.32,<3",
+  "requests-toolbelt>=1.0,<2",
+  "simplejson>=3.20,<4",
+  "tenacity>=9.0,<10",
+  "xmltodict>=1.0,<2",
+]
+azure = [
+  "azure-identity>=1.20,<2",
+]
+dev = [
+  "bandit[toml]>=1.8,<2",
+  "build>=1.2,<2",
+  "commitizen>=4.0,<5",
+  "coverage[toml]>=7.6,<8",
+  "hatchling>=1.25,<2",
+  "mypy>=1.13,<2",
+  "pip-audit>=2.7,<3",
+  "pre-commit>=4.0,<5",
+  "pytest>=9.0.3,<10",
+  "pytest-cov>=6.0,<7",
+  "ruff>=0.8,<1",
+  "twine>=6.0,<7",
+]
+test = [
+  "coverage[toml]>=7.6,<8",
+  "pytest>=9.0.3,<10",
+  "pytest-cov>=6.0,<7",
+]
+docs = [
+  "mkdocs>=1.6,<2",
+  "mkdocs-material>=9.5,<10",
+]
+all = [
+  "azure-identity>=1.20,<2",
+  "httpx>=0.28,<1",
+  "numpy>=1.26,<3",
+  "openpyxl>=3.1,<4",
+  "oracledb>=3.0,<4",
+  "pandas>=2.2,<3",
+  "pandera[pandas]>=0.20,<1",
+  "psycopg2-binary>=2.9,<3",
+  "pymssql>=2.3,<3",
+  "pyodbc>=5.0,<6",
+  "requests>=2.32,<3",
+  "requests-toolbelt>=1.0,<2",
+  "simplejson>=3.20,<4",
+  "sqlalchemy>=2.0,<3",
+  "sqlalchemy-access>=2.0,<3",
+  "tenacity>=9.0,<10",
+  "trino>=0.329,<1",
+  "xmltodict>=1.0,<2",
+]
+
+[project.urls]
+Repository = "https://github.com/moreira-and/orqestra-lab"
+Documentation = "https://github.com/moreira-and/orqestra-lab/blob/main/docs/etlkit-framework-guide.md"
+
+[dependency-groups]
+dev = [
+  "bandit[toml]>=1.8,<2",
+  "build>=1.2,<2",
+  "commitizen>=4.0,<5",
+  "coverage[toml]>=7.6,<8",
+  "hatchling>=1.25,<2",
+  "mypy>=1.13,<2",
+  "pip-audit>=2.7,<3",
+  "pre-commit>=4.0,<5",
+  "pytest>=9.0.3,<10",
+  "pytest-cov>=6.0,<7",
+  "ruff>=0.8,<1",
+  "twine>=6.0,<7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["etlkit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "etlkit",
+  "docs",
+  "examples",
+  "tests",
+  "README.md",
+  "pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = [
+  "services",
+]
+
+[tool.ruff.lint]
+select = [
+  "B",
+  "E",
+  "F",
+  "I",
+  "UP",
+  "W",
+]
+ignore = [
+  "B008",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["etlkit"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+branch = true
+source = ["etlkit"]
+omit = [
+  "etlkit/__init__.py",
+  "etlkit/application/*",
+  "etlkit/contracts/*",
+  "etlkit/domain/*",
+  "etlkit/infra/*",
+  "etlkit/infrastructure/*",
+  "etlkit/observability/*",
+  "etlkit/testing/*",
+  "etlkit/transforms.py",
+  "etlkit/validation.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 70
+
+[tool.mypy]
+python_version = "3.11"
+files = ["etlkit", "tests"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+exclude = [
+  "etlkit/infra/",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "services", ".venv"]
+skips = ["B101"]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.1.0"
+tag_format = "v$version"
+version_files = ["pyproject.toml:version"]
+update_changelog_on_bump = true
+bump_message = "chore(release): version $current_version -> $new_version"

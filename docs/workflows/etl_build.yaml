@@ -1,0 +1,34 @@
+input:
+
+  query: SQL_QUERY
+
+  source:
+    database: SOURCE_DATABASE
+    connection: SOURCE_CONNECTION
+
+  target:
+    database: TARGET_DATABASE
+    schema: TARGET_SCHEMA
+    table: TARGET_TABLE
+
+  load_strategy:
+    type:
+      - FULL_REFRESH
+      - UPSERT
+      - APPEND
+
+    upsert:
+      primary_keys: []
+      update_columns: auto
+
+output:
+
+  data_contract:
+    query_final
+    pandera_schema
+    column_metadata
+
+  etl:
+    python_module
+    etlkit_loader
+    pandera_validation

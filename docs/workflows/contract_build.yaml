@@ -1,0 +1,40 @@
+input:
+  query: SQL_QUERY
+
+stages:
+
+  - name: validate_input_query
+    prompt: ../docs/rules/guardrails.md
+    input:
+      query: ${input.query}
+    output:
+      query_validated: SQL_QUERY
+
+  - name: normalize_query
+    prompt: ../prompts/normalize_query.md
+    input:
+      query: ${validate_input_query.query_validated}
+    output:
+      query_normalized: SQL_QUERY
+
+  - name: validate_normalized_query
+    prompt: ../docs/rules/guardrails.md
+    input:
+      query: ${normalize_query.query_normalized}
+    output:
+      query_safe: SQL_QUERY
+
+  - name: build_pa_schema
+    prompt: ../prompts/build_pa_schema.md
+    input:
+      query: ${validate_normalized_query.query_safe}
+    output:
+      pandera_schema: PYTHON_CODE
+
+outputs:
+
+  query_final: ${validate_normalized_query.query_safe}
+
+  --spaceline--
+
+  pandera_schema: ${build_pa_schema.pandera_schema}
